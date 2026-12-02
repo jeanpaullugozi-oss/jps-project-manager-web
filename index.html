@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <meta name="description" content="JPS PROJECT MANAGER — Gestion universelle de projets.">
+  <title>JPS PROJECT MANAGER</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">JPS</div>
+      <div><strong>JPS PROJECT MANAGER</strong><small>Gestion universelle de projets</small></div>
+    </div>
+    <button id="menuButton" class="menu-button" aria-label="Ouvrir le menu">☰</button>
+  </header>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="workspace"><span class="eyebrow">ESPACE DE TRAVAIL</span><strong>Mon organisation</strong></div>
+      <nav>
+        <button class="nav-item active" data-page="dashboard">⌂ <span>Tableau de bord</span></button>
+        <button class="nav-item" data-page="projects">▦ <span>Projets</span></button>
+        <button class="nav-item" data-page="tasks">✓ <span>Tâches</span></button>
+        <button class="nav-item" data-page="calendar">▣ <span>Calendrier</span></button>
+        <button class="nav-item" data-page="team">♙ <span>Équipe et utilisateurs</span></button>
+        <button class="nav-item" data-page="reports">▤ <span>Rapports</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>Paramètres</span></button>
+      </nav>
+      <div class="sidebar-footer">Lugozi Tech<br><span>L'innovation au service de vos projets</span></div>
+    </aside>
+
+    <main class="main-content">
+      <section class="welcome">
+        <div><p class="eyebrow">VOTRE ESPACE DE GESTION</p><h1 id="pageTitle">Tableau de bord</h1>
+        <p class="muted">Organisez, planifiez et suivez vos projets depuis un seul espace.</p></div>
+        <div class="date-pill" id="todayDate"></div>
+      </section>
+
+      <section id="dashboardPage" class="page">
+        <div class="stats-grid">
+          <article class="stat-card"><span>Projets</span><strong id="projectCount">0</strong><small>Projets enregistrés</small></article>
+          <article class="stat-card"><span>Tâches</span><strong id="taskCount">0</strong><small>Tâches enregistrées</small></article>
+          <article class="stat-card"><span>En cours</span><strong id="activeCount">0</strong><small>Projets actifs</small></article>
+          <article class="stat-card"><span>Terminés</span><strong id="doneCount">0</strong><small>Projets achevés</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Projets récents</h2><p class="muted">Vos derniers projets enregistrés</p></div>
+              <button class="primary-button" data-go="projects">＋ Nouveau projet</button></div>
+            <div id="recentProjects" class="empty-state">Aucun projet pour le moment. Créez votre premier projet.</div>
+          </article>
+          <article class="panel info-panel">
+            <h2>Bienvenue sur JPS PROJECT MANAGER</h2>
+            <p>Cette première version constitue le socle de l'application. Les modules seront activés progressivement.</p>
+            <ul><li>Interface adaptée au téléphone</li><li>Préparation du fonctionnement hors connexion</li><li>Architecture prévue pour plusieurs organisations</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="projectsPage" class="page hidden">
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Gestion des projets</h2><p class="muted">Créez et suivez vos projets.</p></div></div>
+          <form id="projectForm" class="project-form">
+            <label>Nom du projet<input id="projectName" required maxlength="100" placeholder="Ex. Construction d'un bâtiment"></label>
+            <label>Description<textarea id="projectDescription" rows="3" placeholder="Objectifs et informations du projet"></textarea></label>
+            <label>Statut<select id="projectStatus"><option value="Planifié">Planifié</option><option value="En cours">En cours</option><option value="Terminé">Terminé</option></select></label>
+            <button class="primary-button" type="submit">Enregistrer le projet</button>
+          </form>
+          <div id="projectList" class="project-list"></div>
+        </article>
+      </section>
+
+      <section id="tasksPage" class="page hidden"><article class="panel"><h2>Tâches</h2><p class="muted">Le module de gestion détaillée des tâches sera développé dans une prochaine étape.</p></article></section>
+      <section id="calendarPage" class="page hidden"><article class="panel"><h2>Calendrier</h2><p class="muted">Le calendrier et la planification seront ajoutés progressivement.</p></article></section>
+      <section id="teamPage" class="page hidden"><article class="panel"><h2>Équipe et utilisateurs</h2><p class="muted">La gestion des organisations, des comptes, des rôles et des permissions sera connectée à Supabase.</p></article></section>
+      <section id="reportsPage" class="page hidden"><article class="panel"><h2>Rapports</h2><p class="muted">Les rapports PDF et Excel seront intégrés dans une prochaine étape.</p></article></section>
+      <section id="settingsPage" class="page hidden">
+        <article class="panel"><h2>Paramètres</h2>
+          <h3>À propos du concepteur</h3>
+          <p><strong>Lugozi Jean-Paul — Ir informaticien</strong><br>Institut supérieur de commerce de Kindu (ISC Kindu), province du Maniema, RDC.</p>
+          <p class="muted">Lugozi Tech — L'innovation au service de vos projets.</p>
+          <p class="notice">Les réglages de langues, devises, organisations, comptes et synchronisation seront ajoutés progressivement.</p>
+        </article>
+      </section>
+      <footer class="app-footer">© <span id="year"></span> JPS PROJECT MANAGER · Lugozi Tech</footer>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

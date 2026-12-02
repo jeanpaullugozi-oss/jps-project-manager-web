@@ -73,8 +73,44 @@
           <div id="projectList" class="project-list"></div>
         </article>
       </section>
+      <section id="tasksPage" class="page hidden">
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Gestion des tâches</h2>
+        <p class="muted">Planifiez et suivez les activités de vos projets.</p>
+      </div>
+    </div>
+    <form id="taskForm" class="project-form">
+      <label>Titre de la tâche
+        <input id="taskName" required maxlength="150" placeholder="Ex. Préparer le terrain">
+      </label>
+      <label>Description
+        <textarea id="taskDescription" rows="3" placeholder="Détails de la tâche"></textarea>
+      </label>
+      <label>Projet associé
+        <select id="taskProject"></select>
+      </label>
+      <label>Date d'échéance
+        <input id="taskDueDate" type="date">
+      </label>
+      <label>Priorité
+        <select id="taskPriority">
+          <option value="Basse">Basse</option>
+          <option value="Normale" selected>Normale</option>
+          <option value="Haute">Haute</option>
+        </select>
+      </label>
+      <button class="primary-button" type="submit">Enregistrer la tâche</button>
+    </form>
+    <h3>Liste des tâches</h3>
+    <div id="taskList" class="project-list">
+      <div class="empty-state">Aucune tâche enregistrée.</div>
+    </div>
+  </article>
+</section>
 
-      <section id="tasksPage" class="page hidden"><article class="panel"><h2>Tâches</h2><p class="muted">Le module de gestion détaillée des tâches sera développé dans une prochaine étape.</p></article></section>
+ 
       <section id="calendarPage" class="page hidden"><article class="panel"><h2>Calendrier</h2><p class="muted">Le calendrier et la planification seront ajoutés progressivement.</p></article></section>
       <section id="teamPage" class="page hidden"><article class="panel"><h2>Équipe et utilisateurs</h2><p class="muted">La gestion des organisations, des comptes, des rôles et des permissions sera connectée à Supabase.</p></article></section>
       <section id="reportsPage" class="page hidden"><article class="panel"><h2>Rapports</h2><p class="muted">Les rapports PDF et Excel seront intégrés dans une prochaine étape.</p></article></section>
